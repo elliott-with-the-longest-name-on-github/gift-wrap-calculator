@@ -50,5 +50,6 @@ export default defineConfig({
 			}
 		]
 	},
-	devtools: { apply: 'serve', clientAuth: true }
+	// The devtools dock overlays the page, which blocks clicks in browser tests.
+	devtools: process.env.VITEST ? false : { apply: 'serve', clientAuth: true }
 });
