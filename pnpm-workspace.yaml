@@ -1,0 +1,8 @@
+engineStrict: true
+allowBuilds:
+  esbuild: true
+permissions:
+  '@sveltejs/vite-devtools-svelte':
+    skills: true
+  '@ui-sdk/core':
+    skills: true
