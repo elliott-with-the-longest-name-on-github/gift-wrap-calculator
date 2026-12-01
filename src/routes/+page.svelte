@@ -346,7 +346,7 @@
 		</Field>
 		<Collapsible class="allowances">
 			<CollapsibleTrigger>More options</CollapsibleTrigger>
-			<CollapsiblePanel keepMounted class="options">
+			<CollapsiblePanel hiddenUntilFound class="options">
 				<MeasureField
 					label="Overlap"
 					bind:value={overlap}

@@ -398,6 +398,20 @@ describe('Wrap Planner page', () => {
 			.toBe(true);
 	});
 
+	it("keeps More options findable with the browser's find in page while closed", async () => {
+		await render(Page);
+		const panel = document.querySelector<HTMLElement>('.options')!;
+		const trigger = page.getByRole('button', { name: 'More options' });
+		expect(panel.getAttribute('hidden')).toBe('until-found');
+		expect(panel.textContent).toContain('Centimeters');
+		await expect.element(trigger).toHaveAttribute('aria-expanded', 'false');
+
+		// Find in page fires beforematch on the hidden panel just before it reveals a match.
+		panel.dispatchEvent(new Event('beforematch', { bubbles: true }));
+		await expect.element(trigger).toHaveAttribute('aria-expanded', 'true');
+		expect(panel.hasAttribute('hidden')).toBe(false);
+	});
+
 	it('remembers the gifts after a reload', async () => {
 		await render(Page);
 		await page.getByRole('textbox', { name: 'Gift 1 Name' }).fill('Lamp');
